@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Todo App</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+
+      <header class="header">
+        <h1>My Todo List</h1>
+
+        <p>Organize your tasks and get things done.</p>
+      </header>
+
+      <!-- ADD TODO -->
+
+      <section class="todo-form">
+        <form id="todoForm">
+          <input
+            type="text"
+            id="todoInput"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+          />
+
+          <button type="submit">Add Todo</button>
+        </form>
+      </section>
+
+      <!-- CONTROLS -->
+
+      <section class="controls">
+        <input type="text" id="searchInput" placeholder="Search todos..." />
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+
+          <button class="filter-btn" data-filter="active">Active</button>
+
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+
+      <section class="statistics">
+        <div class="stat-card">
+          <span>Total</span>
+
+          <strong id="totalTodos"> 0 </strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Active</span>
+
+          <strong id="activeTodos"> 0 </strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Completed</span>
+
+          <strong id="completedTodos"> 0 </strong>
+        </div>
+      </section>
+
+      <!-- TODO LIST -->
+
+      <section class="todo-section">
+        <div id="todoList">
+          <!-- JavaScript creates todos here -->
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

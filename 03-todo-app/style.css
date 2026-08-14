@@ -1,0 +1,769 @@
+/* ==========================================
+   TODO APP
+   MODERN DARK THEME
+========================================== */
+
+/* ==========================================
+   1. RESET
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   2. THEME
+========================================== */
+
+:root {
+  --bg: #08090c;
+  --card: #11141a;
+  --card-hover: #151922;
+  --input: #0b0d12;
+
+  --border: #242833;
+  --border-light: #343946;
+
+  --text: #f5f7fa;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --accent: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.1);
+
+  --danger: #ef4444;
+  --danger-hover: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.1);
+
+  --radius: 14px;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================
+   3. BODY
+========================================== */
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124, 58, 237, 0.08),
+      transparent 30%
+    ),
+    var(--bg);
+
+  color: var(--text);
+
+  min-height: 100vh;
+
+  padding: 35px 20px;
+}
+
+/* ==========================================
+   4. CONTAINER
+========================================== */
+
+.container {
+  width: 100%;
+
+  max-width: 950px;
+
+  margin: 0 auto;
+}
+
+/* ==========================================
+   5. HEADER
+========================================== */
+
+.header {
+  position: relative;
+
+  background: linear-gradient(135deg, #151821, #0e1015);
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+
+  padding: 42px 30px;
+
+  margin-bottom: 22px;
+
+  text-align: center;
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+/* Header glow */
+
+.header::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  background: var(--accent);
+
+  opacity: 0.08;
+
+  border-radius: 50%;
+
+  filter: blur(70px);
+
+  top: -100px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+.header h1 {
+  position: relative;
+
+  font-size: 36px;
+
+  font-weight: 750;
+
+  letter-spacing: -0.8px;
+
+  margin-bottom: 10px;
+}
+
+.header p {
+  position: relative;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+}
+
+/* ==========================================
+   6. TODO FORM
+========================================== */
+
+.todo-form {
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 20px;
+
+  margin-bottom: 18px;
+
+  box-shadow: var(--shadow);
+}
+
+#todoForm {
+  display: flex;
+
+  gap: 12px;
+}
+
+/* ==========================================
+   7. INPUTS
+========================================== */
+
+input {
+  width: 100%;
+
+  height: 46px;
+
+  padding: 0 14px;
+
+  background: var(--input);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input:hover {
+  border-color: var(--border-light);
+}
+
+input:focus {
+  outline: none;
+
+  background: #0e1016;
+
+  border-color: var(--accent);
+
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ==========================================
+   8. ADD BUTTON
+========================================== */
+
+#todoForm button {
+  flex-shrink: 0;
+
+  height: 46px;
+
+  padding: 0 24px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 650;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+#todoForm button:hover {
+  filter: brightness(1.1);
+
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+}
+
+#todoForm button:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   9. CONTROLS
+========================================== */
+
+.controls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 16px;
+
+  margin-bottom: 18px;
+
+  box-shadow: var(--shadow);
+}
+
+#searchInput {
+  flex: 1;
+}
+
+/* ==========================================
+   10. FILTER BUTTONS
+========================================== */
+
+.filters {
+  display: flex;
+
+  gap: 7px;
+}
+
+.filter-btn {
+  height: 38px;
+
+  padding: 0 14px;
+
+  border-radius: 8px;
+
+  background: var(--input);
+
+  color: var(--text-secondary);
+
+  border: 1px solid var(--border);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+
+  border-color: var(--border-light);
+}
+
+.filter-btn.active {
+  background: var(--accent-soft);
+
+  color: #a78bfa;
+
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+/* ==========================================
+   11. STATISTICS
+========================================== */
+
+.statistics {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 20px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--border-light);
+}
+
+.stat-card span {
+  display: block;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 8px;
+}
+
+.stat-card strong {
+  font-size: 28px;
+
+  font-weight: 750;
+}
+
+/* Different statistic accents */
+
+.stat-card:nth-child(1) strong {
+  color: #a78bfa;
+}
+
+.stat-card:nth-child(2) strong {
+  color: #60a5fa;
+}
+
+.stat-card:nth-child(3) strong {
+  color: #34d399;
+}
+
+/* ==========================================
+   12. TODO SECTION
+========================================== */
+
+.todo-section {
+  margin-top: 5px;
+}
+
+/* ==========================================
+   13. TODO LIST
+========================================== */
+
+#todoList {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+/* ==========================================
+   14. TODO CARD
+========================================== */
+
+.todo-card {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  background: linear-gradient(135deg, #13161d, #0f1116);
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
+  padding: 17px 18px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-2px);
+
+  background: var(--card-hover);
+
+  border-color: var(--border-light);
+}
+
+/* ==========================================
+   15. TODO CONTENT
+========================================== */
+
+.todo-content {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  flex: 1;
+}
+
+/* ==========================================
+   16. CHECKBOX
+========================================== */
+
+.todo-checkbox {
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  flex-shrink: 0;
+
+  width: 20px;
+
+  height: 20px;
+
+  padding: 0;
+
+  border-radius: 6px;
+
+  background: var(--input);
+
+  border: 1px solid #3a3f4a;
+
+  cursor: pointer;
+
+  position: relative;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.todo-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.todo-checkbox:checked {
+  background: var(--accent);
+
+  border-color: var(--accent);
+}
+
+.todo-checkbox:checked::after {
+  content: "✓";
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -52%);
+
+  color: white;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+/* ==========================================
+   17. TODO TEXT
+========================================== */
+
+.todo-text {
+  color: #e5e7eb;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+
+  word-break: break-word;
+
+  transition:
+    color 0.2s ease,
+    text-decoration 0.2s ease;
+}
+
+/* Completed todo */
+
+.todo-card.completed .todo-text {
+  color: var(--text-muted);
+
+  text-decoration: line-through;
+
+  text-decoration-thickness: 1px;
+}
+
+/* ==========================================
+   18. TODO ACTIONS
+========================================== */
+
+.todo-actions {
+  display: flex;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+.todo-actions button {
+  height: 36px;
+
+  padding: 0 13px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.todo-actions button:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================
+   19. EDIT BUTTON
+========================================== */
+
+.edit-btn {
+  background: var(--accent-soft);
+
+  color: #a78bfa;
+
+  border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.edit-btn:hover {
+  background: rgba(124, 58, 237, 0.2);
+
+  border-color: rgba(124, 58, 237, 0.45);
+}
+
+/* ==========================================
+   20. DELETE BUTTON
+========================================== */
+
+.delete-btn {
+  background: var(--danger-soft);
+
+  color: #f87171;
+
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+
+  color: #fca5a5;
+
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* ==========================================
+   21. EMPTY STATE
+========================================== */
+
+.empty-message {
+  background: var(--card);
+
+  border: 1px dashed #343946;
+
+  border-radius: var(--radius);
+
+  padding: 55px 20px;
+
+  text-align: center;
+}
+
+.empty-message h3 {
+  font-size: 20px;
+
+  margin-bottom: 8px;
+}
+
+.empty-message p {
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+/* ==========================================
+   22. SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30343d;
+
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #454a56;
+}
+
+/* ==========================================
+   23. TABLET
+========================================== */
+
+@media (max-width: 800px) {
+  .controls {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1;
+  }
+}
+
+/* ==========================================
+   24. MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .header {
+    padding: 30px 18px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  #todoForm {
+    flex-direction: column;
+  }
+
+  #todoForm button {
+    width: 100%;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 14px;
+  }
+
+  .todo-content {
+    width: 100%;
+  }
+
+  .todo-actions {
+    width: 100%;
+  }
+
+  .todo-actions button {
+    flex: 1;
+  }
+}
