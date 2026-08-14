@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Employee Management System</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- ==========================================
+             HEADER
+        =========================================== -->
+
+      <header class="header">
+        <h1>Employee Management System</h1>
+
+        <p>Manage employees, salaries and departments</p>
+      </header>
+
+      <!-- ==========================================
+             STATISTICS
+        =========================================== -->
+
+      <section class="statistics">
+        <div class="stat-card">
+          <h3>Total Employees</h3>
+
+          <p id="totalEmployees">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Salary</h3>
+
+          <p id="totalSalary">₹0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Average Salary</h3>
+
+          <p id="averageSalary">₹0</p>
+        </div>
+      </section>
+
+      <!-- ==========================================
+             ADD EMPLOYEE FORM
+        =========================================== -->
+
+      <section class="form-section">
+        <h2>Add Employee</h2>
+
+        <form id="employeeForm">
+          <input
+            type="text"
+            id="employeeName"
+            placeholder="Employee name"
+            required
+          />
+
+          <input type="text" id="employeeRole" placeholder="Role" required />
+
+          <input
+            type="text"
+            id="employeeDepartment"
+            placeholder="Department"
+            required
+          />
+
+          <input
+            type="number"
+            id="employeeSalary"
+            placeholder="Salary"
+            min="1"
+            required
+          />
+
+          <button type="submit">Add Employee</button>
+        </form>
+      </section>
+
+      <!-- ==========================================
+             SEARCH AND FILTERS
+        =========================================== -->
+
+      <section class="filter-section">
+        <h2>Search & Filter</h2>
+
+        <div class="filters">
+          <!-- Search -->
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search employee..."
+          />
+
+          <!-- Role -->
+
+          <select id="roleFilter">
+            <option value="all">All Roles</option>
+
+            <option value="Developer">Developer</option>
+
+            <option value="Designer">Designer</option>
+
+            <option value="HR">HR</option>
+          </select>
+
+          <!-- Salary -->
+
+          <input
+            type="number"
+            id="salaryFilter"
+            placeholder="Minimum salary"
+            min="0"
+          />
+        </div>
+      </section>
+
+      <!-- ==========================================
+             EMPLOYEE LIST
+        =========================================== -->
+
+      <section class="employees-section">
+        <h2>Employees</h2>
+
+        <div id="employeeList">
+          <!-- JavaScript creates employee cards here -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
