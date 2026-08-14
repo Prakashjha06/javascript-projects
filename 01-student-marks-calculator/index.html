@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Marks Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Marks Calculator</h1>
+
+        <p>Enter student marks to calculate the result.</p>
+
+
+        <!-- INPUT FORM -->
+
+        <div class="form-container">
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter student name"
+            >
+
+            <input
+                type="number"
+                id="javascriptMarks"
+                placeholder="JavaScript marks"
+                min="0"
+                max="100"
+            >
+
+            <input
+                type="number"
+                id="htmlMarks"
+                placeholder="HTML marks"
+                min="0"
+                max="100"
+            >
+
+            <input
+                type="number"
+                id="cssMarks"
+                placeholder="CSS marks"
+                min="0"
+                max="100"
+            >
+
+            <button id="calculateBtn">
+                Calculate Result
+            </button>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <div id="results"></div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

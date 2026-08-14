@@ -1,0 +1,248 @@
+/* ==========================================
+   GENERAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   HEADING
+========================================== */
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 36px;
+}
+
+.container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.form-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    display: grid;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+.form-container input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+.form-container input:focus {
+    outline: none;
+    border-color: #333;
+}
+
+
+/* ==========================================
+   REMOVE NUMBER INPUT ARROWS
+========================================== */
+
+/* Chrome, Edge, Safari */
+
+.form-container input[type="number"]::-webkit-inner-spin-button,
+.form-container input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+
+.form-container input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.form-container button {
+    padding: 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #222;
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.form-container button:hover {
+    background: #444;
+}
+
+
+/* ==========================================
+   RESULTS CONTAINER
+========================================== */
+
+#results {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 20px;
+}
+
+
+/* ==========================================
+   STUDENT CARD
+========================================== */
+
+.student-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   STUDENT NAME
+========================================== */
+
+.student-card h2 {
+    margin-bottom: 20px;
+
+    font-size: 24px;
+}
+
+
+/* ==========================================
+   RESULT INFORMATION
+========================================== */
+
+.student-card p {
+    margin: 10px 0;
+
+    font-size: 16px;
+}
+
+.student-card strong {
+    color: #333;
+}
+
+
+/* ==========================================
+   GRADE
+========================================== */
+
+.grade {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   PASS / FAIL
+========================================== */
+
+.status {
+    font-weight: bold;
+
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    #results {
+        grid-template-columns: 1fr;
+    }
+
+    .student-card {
+        padding: 20px;
+    }
+}
